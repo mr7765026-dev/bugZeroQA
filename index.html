@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BugZero QA | Premium QA Testing Services</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#4f46e5",
+                        secondary: "#7c3aed",
+                        dark: "#f8fafc",
+                        "dark-lighter": "#ffffff",
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 1s ease-out forwards',
+                        'slide-up': 'slideUp 0.8s ease-out forwards',
+                        'bounce-slow': 'bounce 3s infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-500/30;
+            }
+        }
+
+        @layer components {
+            .container-custom {
+                @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+            }
+
+            .btn-primary {
+                @apply bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-lg font-medium transition-all duration-300 transform hover:scale-105 active:scale-95 inline-flex items-center justify-center;
+            }
+
+            .btn-secondary {
+                @apply border border-slate-200 bg-white hover:border-indigo-500 text-slate-600 hover:text-indigo-600 px-6 py-3 rounded-lg font-medium transition-all duration-300 inline-flex items-center justify-center shadow-sm;
+            }
+
+            .section-title {
+                @apply text-3xl md:text-5xl font-bold font-display mb-4 text-slate-900 leading-tight;
+            }
+
+            .card-gradient {
+                @apply bg-white border border-slate-200 hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300;
+            }
+        }
+
+        .gradient-bg {
+            background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.05), transparent),
+                        radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.05), transparent);
+        }
+
+        .hero-glow {
+            background: radial-gradient(circle at 50% 50%, rgba(79, 70, 229, 0.05), transparent 70%);
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease-out;
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="fixed inset-0 gradient-bg pointer-events-none -z-10"></div>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6 bg-transparent">
+        <div class="container-custom flex justify-between items-center">
+            <div class="flex items-center gap-2 group cursor-pointer">
+                <div class="p-2 bg-indigo-600 rounded-lg group-hover:rotate-12 transition-transform shadow-lg shadow-indigo-500/20">
+                    <i data-lucide="bug" class="text-white w-6 h-6"></i>
+                </div>
+                <span class="text-xl font-bold font-display tracking-tight text-slate-900">
+                    BugZero <span class="text-indigo-600">QA</span>
+                </span>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#home" class="text-slate-600 hover:text-indigo-600 font-medium transition-colors">Home</a>
+                <a href="#services" class="text-slate-600 hover:text-indigo-600 font-medium transition-colors">Services</a>
+                <a href="#about" class="text-slate-600 hover:text-indigo-600 font-medium transition-colors">About</a>
+                <a href="#portfolio" class="text-slate-600 hover:text-indigo-600 font-medium transition-colors">Portfolio</a>
+                <a href="#pricing" class="text-slate-600 hover:text-indigo-600 font-medium transition-colors">Pricing</a>
+                <a href="#contact" class="btn-primary py-2 px-5 text-sm shadow-lg shadow-indigo-600/20">Get Started</a>
+            </div>
+
+            <button id="menu-toggle" class="md:hidden text-slate-600">
+                <i data-lucide="menu" class="w-7 h-7"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-white/95 backdrop-blur-xl border-b border-slate-100 py-6 px-4 animate-fade-in shadow-xl">
+            <div class="flex flex-col gap-4">
+                <a href="#home" class="mobile-link text-slate-600 hover:text-indigo-600 text-lg font-medium">Home</a>
+                <a href="#services" class="mobile-link text-slate-600 hover:text-indigo-600 text-lg font-medium">Services</a>
+                <a href="#about" class="mobile-link text-slate-600 hover:text-indigo-600 text-lg font-medium">About</a>
+                <a href="#portfolio" class="mobile-link text-slate-600 hover:text-indigo-600 text-lg font-medium">Portfolio</a>
+                <a href="#pricing" class="mobile-link text-slate-600 hover:text-indigo-600 text-lg font-medium">Pricing</a>
+                <a href="#contact" class="mobile-link btn-primary text-center mt-2">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden hero-glow">
+            <div class="container-custom relative z-10 text-center">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 text-sm font-semibold mb-6 animate-fade-in">
+                    <span class="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>🎉 First Project Free</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-bold font-display tracking-tight text-slate-900 mb-6 animate-slide-up">
+                    We Ensure Your Product <br /> 
+                    <span class="text-indigo-600">is Bug-Free</span>
+                </h1>
+                
+                <p class="max-w-2xl mx-auto text-lg md:text-xl text-slate-600 mb-10 animate-slide-up" style="animation-delay: 0.2s">
+                    Expert Manual & Automation Testing services. Get your first audit absolutely free and ship your product with 100% confidence.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row justify-center gap-4 animate-slide-up items-center" style="animation-delay: 0.4s">
+                    <a href="#contact" class="btn-primary px-8 py-4 text-lg shadow-xl shadow-indigo-600/30">
+                        Start Free Testing <i data-lucide="arrow-right" class="ml-2 w-5 h-5"></i>
+                    </a>
+                    <a href="#services" class="btn-secondary">Explore Services</a>
+                </div>
+
+                <p class="mt-8 text-slate-500 text-sm font-medium animate-fade-in flex items-center justify-center gap-2" style="animation-delay: 0.6s">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-indigo-600"></i>
+                    No risk. No payment required. Pay only if you're satisfied.
+                </p>
+
+                <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 opacity-60 animate-fade-in" style="animation-delay: 0.6s">
+                    <div class="flex items-center justify-center gap-2 text-slate-600">
+                        <i data-lucide="shield-check" class="text-indigo-600"></i>
+                        <span class="font-medium">100% Quality</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-2 text-slate-600">
+                        <i data-lucide="zap" class="text-indigo-600"></i>
+                        <span class="font-medium">Fast Delivery</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-2 text-slate-600">
+                        <i data-lucide="globe" class="text-indigo-600"></i>
+                        <span class="font-medium">Global Support</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-2 text-slate-600">
+                        <i data-lucide="bug" class="text-indigo-600"></i>
+                        <span class="font-medium">Zero Bugs</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-16 scroll-reveal">
+            <div class="container-custom">
+                <div class="text-center mb-16">
+                    <h2 class="section-title">Our Expert Services</h2>
+                    <p class="text-slate-500 max-w-2xl mx-auto">
+                        We provide comprehensive quality assurance solutions tailored to your specific needs.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Manual -->
+                    <div class="card-gradient p-8 rounded-2xl group cursor-pointer service-card" 
+                        data-title="Manual Testing" 
+                        data-icon="search-check"
+                        data-details="Comprehensive human-centric testing to ensure your application is intuitive and bug-free from a user perspective. We simulate real-world scenarios that automated scripts might miss, focusing on usability, accessibility, and critical edge cases."
+                        data-tools="Jira, Trello, TestRail, Zephyr, Bugzilla">
+                        <div class="mb-6 inline-block p-4 bg-indigo-50 rounded-xl group-hover:scale-110 group-hover:bg-indigo-600 group-hover:text-white text-indigo-600 transition-all duration-300">
+                            <i data-lucide="search-check" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-slate-900 group-hover:text-indigo-600 transition-colors">Manual Testing</h3>
+                        <p class="text-slate-500 leading-relaxed">Thorough human-led exploration to find edge cases and ensure a seamless user experience.</p>
+                    </div>
+                    <!-- Automation -->
+                    <div class="card-gradient p-8 rounded-2xl group cursor-pointer service-card"
+                        data-title="Automation Testing"
+                        data-icon="rocket"
+                        data-details="Accelerate your development cycle with robust automated testing. We build scalable, maintainable test suites that run on every commit, ensuring rapid feedback and rock-solid regressions for web and mobile platforms."
+                        data-tools="Selenium, Cypress, Playwright, Appium, Jenkins, GitHub Actions">
+                        <div class="mb-6 inline-block p-4 bg-purple-50 rounded-xl group-hover:scale-110 group-hover:bg-purple-600 group-hover:text-white text-purple-600 transition-all duration-300">
+                            <i data-lucide="rocket" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-slate-900 group-hover:text-purple-600 transition-colors">Automation Testing</h3>
+                        <p class="text-slate-500 leading-relaxed">Speed up your release cycle with robust automated test suites using leading frameworks.</p>
+                    </div>
+                    <!-- API -->
+                    <div class="card-gradient p-8 rounded-2xl group cursor-pointer service-card"
+                        data-title="API Testing"
+                        data-icon="cpu"
+                        data-details="Verify the backbone of your application. We test your REST/GraphQL endpoints for performance, security, and functional correctness to ensure seamless and reliable integration between your services."
+                        data-tools="Postman, Newman, RestAssured, Insomnia, Swagger">
+                        <div class="mb-6 inline-block p-4 bg-indigo-50 rounded-xl group-hover:scale-110 group-hover:bg-indigo-600 group-hover:text-white text-indigo-600 transition-all duration-300">
+                            <i data-lucide="cpu" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-slate-900 group-hover:text-indigo-600 transition-colors">API Testing</h3>
+                        <p class="text-slate-500 leading-relaxed">Validating the reliability, performance, and security of your backend services.</p>
+                    </div>
+                    <!-- Mobile -->
+                    <div class="card-gradient p-8 rounded-2xl group cursor-pointer service-card"
+                        data-title="Mobile App Testing"
+                        data-icon="smartphone"
+                        data-details="Deliver a flawless mobile experience across all platforms. We perform rigorous testing on real iOS and Android devices to ensure native performance, battery efficiency, and cross-version compatibility."
+                        data-tools="Appium, BrowserStack, Firebase Test Lab, Xcode, Android Studio">
+                        <div class="mb-6 inline-block p-4 bg-purple-50 rounded-xl group-hover:scale-110 group-hover:bg-purple-600 group-hover:text-white text-purple-600 transition-all duration-300">
+                            <i data-lucide="smartphone" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-slate-900 group-hover:text-purple-600 transition-colors">Mobile App Testing</h3>
+                        <p class="text-slate-500 leading-relaxed">Expert testing for iOS and Android apps to ensure native performance.</p>
+                    </div>
+                    <!-- Web -->
+                    <div class="card-gradient p-8 rounded-2xl group cursor-pointer service-card"
+                        data-title="Website Testing"
+                        data-icon="monitor"
+                        data-details="Ensure your web application works perfectly for every user. We perform exhaustive cross-browser and responsive testing, alongside accessibility audits, to guarantee a flawless experience on Chrome, Safari, Firefox, and Edge."
+                        data-tools="BrowserStack, LambdaTest, Lighthouse, W3C Validator, Selenium">
+                        <div class="mb-6 inline-block p-4 bg-indigo-50 rounded-xl group-hover:scale-110 group-hover:bg-indigo-600 group-hover:text-white text-indigo-600 transition-all duration-300">
+                            <i data-lucide="monitor" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-slate-900 group-hover:text-indigo-600 transition-colors">Website Testing</h3>
+                        <p class="text-slate-500 leading-relaxed">Cross-browser testing to guarantee your web applications work perfectly for everyone.</p>
+                    </div>
+                    <!-- Performance -->
+                    <div class="card-gradient p-8 rounded-2xl group cursor-pointer service-card"
+                        data-title="Performance Testing"
+                        data-icon="code-2"
+                        data-details="Identify and eliminate bottlenecks before they impact your users. We simulate high-traffic conditions, perform stress tests, and analyze scalability to ensure your app remains lightning-fast under heavy load."
+                        data-tools="JMeter, K6, Locust, BlazeMeter, Grafana">
+                        <div class="mb-6 inline-block p-4 bg-purple-50 rounded-xl group-hover:scale-110 group-hover:bg-purple-600 group-hover:text-white text-purple-600 transition-all duration-300">
+                            <i data-lucide="code-2" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-slate-900 group-hover:text-purple-600 transition-colors">Performance Testing</h3>
+                        <p class="text-slate-500 leading-relaxed">Stress and load testing to ensure your application remains stable under high traffic.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24 bg-white/50 scroll-reveal border-y border-slate-100">
+            <div class="container-custom flex flex-col lg:flex-row gap-16 items-center">
+                <div class="lg:w-1/2">
+                    <h2 class="section-title">Dedicated to Software Excellence</h2>
+                    <p class="text-slate-600 text-lg mb-8 leading-relaxed">
+                        BugZero QA is a leading quality assurance firm committed to helping businesses deliver flawless digital experiences.
+                    </p>
+                    
+                    <div class="space-y-4 mb-10">
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="check-circle-2" class="text-indigo-600 w-5 h-5"></i>
+                            <span class="text-slate-700 font-medium">Industry-standard testing methodologies</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="check-circle-2" class="text-indigo-600 w-5 h-5"></i>
+                            <span class="text-slate-700 font-medium">Fast and reliable bug reporting</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="check-circle-2" class="text-indigo-600 w-5 h-5"></i>
+                            <span class="text-slate-700 font-medium">Dedicated support for every project</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-8">
+                        <div class="p-6 rounded-2xl bg-indigo-50 border border-indigo-100">
+                            <div class="text-3xl font-bold text-slate-900 mb-1 font-display">50+</div>
+                            <div class="text-slate-500 text-sm font-medium uppercase tracking-wider">Projects</div>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-indigo-50 border border-indigo-100">
+                            <div class="text-3xl font-bold text-slate-900 mb-1 font-display">1000+</div>
+                            <div class="text-slate-500 text-sm font-medium uppercase tracking-wider">Bugs Found</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:w-1/2 relative">
+                    <div class="relative rounded-2xl overflow-hidden border border-slate-200 shadow-2xl bg-white p-2">
+                        <img src="image/image.png" alt="BugZero QA Dashboard" class="w-full h-auto block object-contain mx-auto rounded-xl">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Section -->
+        <section id="process" class="py-16 scroll-reveal">
+            <div class="container-custom">
+                <div class="text-center mb-20">
+                    <h2 class="section-title">Our Testing Process</h2>
+                    <p class="text-slate-500 max-w-2xl mx-auto">Systematic workflow to ensure no bug goes unnoticed.</p>
+                </div>
+                <div class="relative grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8">
+                    <!-- Steps -->
+                    <div class="flex flex-col items-center text-center group">
+                        <div class="w-16 h-16 rounded-full bg-white border-2 border-slate-100 flex items-center justify-center mb-6 group-hover:border-indigo-600 transition-all duration-500 shadow-sm group-hover:shadow-indigo-500/20">
+                            <span class="text-xl font-bold text-indigo-600 font-display">01</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Requirement Analysis</h3>
+                        <p class="text-sm text-slate-500 px-4">Understanding your product requirements and goals.</p>
+                    </div>
+                    <div class="flex flex-col items-center text-center group">
+                        <div class="w-16 h-16 rounded-full bg-white border-2 border-slate-100 flex items-center justify-center mb-6 group-hover:border-indigo-600 transition-all duration-500 shadow-sm group-hover:shadow-indigo-500/20">
+                            <span class="text-xl font-bold text-indigo-600 font-display">02</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Test Planning</h3>
+                        <p class="text-sm text-slate-500 px-4">Creating strategy and test cases tailored to you.</p>
+                    </div>
+                    <div class="flex flex-col items-center text-center group">
+                        <div class="w-16 h-16 rounded-full bg-white border-2 border-slate-100 flex items-center justify-center mb-6 group-hover:border-indigo-600 transition-all duration-500 shadow-sm group-hover:shadow-indigo-500/20">
+                            <span class="text-xl font-bold text-indigo-600 font-display">03</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Execution</h3>
+                        <p class="text-sm text-slate-500 px-4">Rigorous manual and automated testing.</p>
+                    </div>
+                    <div class="flex flex-col items-center text-center group">
+                        <div class="w-16 h-16 rounded-full bg-white border-2 border-slate-100 flex items-center justify-center mb-6 group-hover:border-indigo-600 transition-all duration-500 shadow-sm group-hover:shadow-indigo-500/20">
+                            <span class="text-xl font-bold text-indigo-600 font-display">04</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Bug Reporting</h3>
+                        <p class="text-sm text-slate-500 px-4">Detailed documentation with clear reproduction steps.</p>
+                    </div>
+                    <div class="flex flex-col items-center text-center group">
+                        <div class="w-16 h-16 rounded-full bg-white border-2 border-slate-100 flex items-center justify-center mb-6 group-hover:border-indigo-600 transition-all duration-500 shadow-sm group-hover:shadow-indigo-500/20">
+                            <span class="text-xl font-bold text-indigo-600 font-display">05</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Final Report</h3>
+                        <p class="text-sm text-slate-500 px-4">Comprehensive quality summary and sign-off.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio -->
+        <section id="portfolio" class="py-24 bg-white/50 scroll-reveal border-y border-slate-100">
+            <div class="container-custom">
+                <div class="text-center mb-16">
+                    <h2 class="section-title">Success Stories</h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Project 1 -->
+                    <div class="group card-gradient rounded-2xl overflow-hidden shadow-sm"
+                        data-title="Global Shop"
+                        data-category="E-commerce"
+                        data-problem="High cart abandonment rate due to critical bugs in the multi-step checkout process and slow page loads on 4G networks."
+                        data-testing="Manual end-to-end checkout validation, Cypress automation for daily smoke tests, and JMeter for performance bottleneck analysis."
+                        data-results="45+ critical bugs resolved, 30% increase in checkout speed, and a 100% stable payment gateway during high traffic.">
+                        <div class="aspect-video bg-indigo-50 flex items-center justify-center group-hover:scale-105 transition-transform duration-700">
+                            <span class="text-indigo-200 font-bold text-lg uppercase tracking-tighter">E-commerce</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">Global Shop</h3>
+                            <p class="text-indigo-600 font-medium text-xs mt-1">Full Automation Suite</p>
+                            <div class="flex gap-2 mt-4 mb-6">
+                                <span class="px-2 py-1 rounded-md bg-slate-50 text-slate-500 text-[10px] font-semibold border border-slate-100">Cypress</span>
+                                <span class="px-2 py-1 rounded-md bg-slate-50 text-slate-500 text-[10px] font-semibold border border-slate-100">Performance</span>
+                            </div>
+                            <button class="case-study-btn text-indigo-600 text-sm font-bold flex items-center gap-1 hover:gap-2 transition-all">
+                                View Case Study <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Project 2 -->
+                    <div class="group card-gradient rounded-2xl overflow-hidden shadow-sm"
+                        data-title="SecurePay"
+                        data-category="Fintech"
+                        data-problem="Security vulnerabilities in transaction APIs and inconsistent UI rendering across different mobile browser engines."
+                        data-testing="Thorough penetration testing, Appium for cross-device automation, and manual cross-browser audits on 15+ real devices."
+                        data-results="Zero critical security leaks post-delivery, 99.9% platform uptime achieved, and pixel-perfect UI across all platforms.">
+                        <div class="aspect-video bg-purple-50 flex items-center justify-center group-hover:scale-105 transition-transform duration-700">
+                            <span class="text-purple-200 font-bold text-lg uppercase tracking-tighter">Fintech</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-slate-900 group-hover:text-purple-600 transition-colors">SecurePay</h3>
+                            <p class="text-purple-600 font-medium text-xs mt-1">Security & Manual Testing</p>
+                            <div class="flex gap-2 mt-4 mb-6">
+                                <span class="px-2 py-1 rounded-md bg-slate-50 text-slate-500 text-[10px] font-semibold border border-slate-100">Appium</span>
+                                <span class="px-2 py-1 rounded-md bg-slate-50 text-slate-500 text-[10px] font-semibold border border-slate-100">Security</span>
+                            </div>
+                            <button class="case-study-btn text-purple-600 text-sm font-bold flex items-center gap-1 hover:gap-2 transition-all">
+                                View Case Study <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Project 3 -->
+                    <div class="group card-gradient rounded-2xl overflow-hidden shadow-sm"
+                        data-title="Unlimtr Project"
+                        data-category="Fitness Platform"
+                        data-problem="Frequent regressions in workout sync logic and data mismatch between wearable devices and the central dashboard."
+                        data-testing="Full regression automation suite, API validation using Postman, and real-world wearable integration testing on iOS and Android."
+                        data-results="60+ regression bugs caught early, seamless real-time data sync, and significant boost in user retention scores.">
+                        <div class="aspect-video bg-emerald-50 flex items-center justify-center group-hover:scale-105 transition-transform duration-700">
+                            <span class="text-emerald-200 font-bold text-lg uppercase tracking-tighter">Fitness Platform</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">Unlimtr Project</h3>
+                            <p class="text-emerald-600 font-medium text-xs mt-1">Fitness App QA Support</p>
+                            <div class="flex gap-2 mt-4 mb-6">
+                                <span class="px-2 py-1 rounded-md bg-slate-50 text-slate-500 text-[10px] font-semibold border border-slate-100">Mobile Testing</span>
+                                <span class="px-2 py-1 rounded-md bg-slate-50 text-slate-500 text-[10px] font-semibold border border-slate-100">Regression</span>
+                            </div>
+                            <button class="case-study-btn text-emerald-600 text-sm font-bold flex items-center gap-1 hover:gap-2 transition-all">
+                                View Case Study <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="py-16 scroll-reveal relative overflow-hidden">
+            <div class="container-custom relative z-10">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-5xl font-bold font-display mb-4 text-slate-900 leading-tight">Simple, Transparent Pricing</h2>
+                    <p class="text-slate-600 max-w-2xl mx-auto text-lg mb-10">
+                        Choose the perfect plan for your project. Quality testing that fits your budget.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+                    <!-- Starter Plan -->
+                    <div class="card-gradient p-6 md:p-8 rounded-[2rem] flex flex-col border border-slate-100 group relative shadow-sm hover:shadow-md transition-all">
+                        <div class="mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center mb-4 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-all">
+                                <i data-lucide="rocket" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-1">Starter</h3>
+                            <p class="text-slate-500 text-xs mb-4 font-medium">Perfect for small websites</p>
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-4xl font-bold text-slate-900 tracking-tight">₹999</span>
+                                <span class="text-slate-500 text-sm font-medium">/project</span>
+                            </div>
+                        </div>
+                        <ul class="space-y-3 mb-8 flex-grow">
+                            <li class="flex items-center gap-2.5 text-slate-600 text-xs">
+                                <div class="p-1 rounded-full bg-indigo-50 text-indigo-600"><i data-lucide="check" class="w-3.5 h-3.5"></i></div>
+                                <span>Website Testing (3–5 Pages)</span>
+                            </li>
+                            <li class="flex items-center gap-2.5 text-slate-600 text-xs">
+                                <div class="p-1 rounded-full bg-indigo-50 text-indigo-600"><i data-lucide="check" class="w-3.5 h-3.5"></i></div>
+                                <span>10–15 Bug Reports</span>
+                            </li>
+                            <li class="flex items-center gap-2.5 text-slate-600 text-xs">
+                                <div class="p-1 rounded-full bg-indigo-50 text-indigo-600"><i data-lucide="check" class="w-3.5 h-3.5"></i></div>
+                                <span>Functional Testing</span>
+                            </li>
+                            <li class="flex items-center gap-2.5 text-slate-600 text-xs">
+                                <div class="p-1 rounded-full bg-indigo-50 text-indigo-600"><i data-lucide="check" class="w-3.5 h-3.5"></i></div>
+                                <span>Basic Bug Report</span>
+                            </li>
+                            <li class="flex items-center gap-2.5 text-slate-600 text-xs">
+                                <div class="p-1 rounded-full bg-indigo-50 text-indigo-600"><i data-lucide="check" class="w-3.5 h-3.5"></i></div>
+                                <span>1 Day Delivery</span>
+                            </li>
+                        </ul>
+                        <a href="#contact" class="btn-primary w-full py-3 text-sm text-center shadow-lg shadow-indigo-600/20">Get Started</a>
+                    </div>
+
+                    <!-- Growth Plan -->
+                    <div class="bg-white p-6 md:p-8 rounded-[2rem] flex flex-col border-2 border-indigo-600 relative md:scale-105 z-10 shadow-xl shadow-indigo-600/10 group transition-all duration-500">
+                        <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-indigo-600 text-white text-[10px] font-bold px-4 py-1.5 rounded-full uppercase tracking-[0.15em]">
+                            Most Popular
+                        </div>
+                        <div class="mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-600 text-white flex items-center justify-center mb-4 shadow-lg shadow-indigo-600/30">
+                                <i data-lucide="trophy" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-1">Growth</h3>
+                            <p class="text-indigo-600 text-xs mb-4 font-medium">Ideal for growing businesses</p>
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-4xl font-bold text-slate-900 tracking-tight">₹2,499</span>
+                                <span class="text-slate-500 text-sm font-medium">/project</span>
+                            </div>
+                        </div>
+                        <ul class="space-y-3 mb-8 flex-grow">
+                            <li class="flex items-center gap-2.5 text-slate-700 text-xs">
+                                <div class="p-1 rounded-full bg-indigo-100 text-indigo-600"><i data-lucide="check" class="w-3.5 h-3.5"></i></div>
+                                <span>Full Website Testing</span>
+                            </li>
+                            <li class="flex items-center gap-2.5 text-slate-700 text-xs">
+                                <div class="p-1 rounded-full bg-indigo-100 text-indigo-600"><i data-lucide="check" class="w-3.5 h-3.5"></i></div>
+                                <span>25–40 Bug Reports</span>
+                            </li>
+                            <li class="flex items-center gap-2.5 text-slate-700 text-xs">
+                                <div class="p-1 rounded-full bg-indigo-100 text-indigo-600"><i data-lucide="check" class="w-3.5 h-3.5"></i></div>
+                                <span>Cross Browser Testing</span>
+                            </li>
+                            <li class="flex items-center gap-2.5 text-slate-700 text-xs">
+                                <div class="p-1 rounded-full bg-indigo-100 text-indigo-600"><i data-lucide="check" class="w-3.5 h-3.5"></i></div>
+                                <span>Detailed Report + Screenshots</span>
+                            </li>
+                            <li class="flex items-center gap-2.5 text-slate-700 text-xs">
+                                <div class="p-1 rounded-full bg-indigo-100 text-indigo-600"><i data-lucide="check" class="w-3.5 h-3.5"></i></div>
+                                <span>2 Days Delivery</span>
+                            </li>
+                            <li class="flex items-center gap-2.5 text-slate-700 text-xs">
+                                <div class="p-1 rounded-full bg-indigo-100 text-indigo-600"><i data-lucide="check" class="w-3.5 h-3.5"></i></div>
+                                <span>Email Support</span>
+                            </li>
+                        </ul>
+                        <a href="#contact" class="btn-primary w-full py-3 text-sm text-center shadow-lg shadow-indigo-600/20">Get Started</a>
+                    </div>
+
+                    <!-- Premium Plan -->
+                    <div class="card-gradient p-6 md:p-8 rounded-[2rem] flex flex-col border border-slate-100 group relative shadow-sm hover:shadow-md transition-all">
+                        <div class="mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center mb-4 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-all">
+                                <i data-lucide="diamond" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-1">Premium</h3>
+                            <p class="text-slate-500 text-sm mb-4 font-medium">Complete coverage</p>
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-4xl font-bold text-slate-900 tracking-tight">₹4,999</span>
+                                <span class="text-slate-500 text-sm font-medium">/project</span>
+                            </div>
+                        </div>
+                        <ul class="space-y-3 mb-8 flex-grow">
+                            <li class="flex items-center gap-2.5 text-slate-600 text-xs">
+                                <div class="p-1 rounded-full bg-indigo-50 text-indigo-600"><i data-lucide="check" class="w-3.5 h-3.5"></i></div>
+                                <span>Website + Mobile Testing</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-slate-600 text-xs">
+                                <div class="p-1 rounded-full bg-indigo-50 text-indigo-600"><i data-lucide="check" class="w-3.5 h-3.5"></i></div>
+                                <span>50+ Bug Reports</span>
+                            </li>
+                            <li class="flex items-center gap-2.5 text-slate-600 text-xs">
+                                <div class="p-1 rounded-full bg-indigo-50 text-indigo-600"><i data-lucide="check" class="w-3.5 h-3.5"></i></div>
+                                <span>Cross Browser & Device</span>
+                            </li>
+                            <li class="flex items-center gap-2.5 text-slate-600 text-xs">
+                                <div class="p-1 rounded-full bg-indigo-50 text-indigo-600"><i data-lucide="check" class="w-3.5 h-3.5"></i></div>
+                                <span>Video Bug Explanation</span>
+                            </li>
+                            <li class="flex items-center gap-2.5 text-slate-600 text-xs">
+                                <div class="p-1 rounded-full bg-indigo-50 text-indigo-600"><i data-lucide="check" class="w-3.5 h-3.5"></i></div>
+                                <span>Priority Support</span>
+                            </li>
+                        </ul>
+                        <a href="#contact" class="btn-primary w-full py-3 text-sm text-center shadow-lg shadow-indigo-600/20">Get Started</a>
+                    </div>
+                </div>
+
+                <!-- Trust Badges -->
+                <div class="mt-24 grid grid-cols-2 md:grid-cols-4 gap-8 py-12 border-t border-slate-100">
+                    <div class="flex flex-col items-center text-center gap-3">
+                        <div class="p-3 rounded-xl bg-emerald-50 text-emerald-600 shadow-sm"><i data-lucide="shield-check" class="w-6 h-6"></i></div>
+                        <span class="text-xs font-bold text-slate-900 uppercase tracking-wider">100% Satisfaction</span>
+                    </div>
+                    <div class="flex flex-col items-center text-center gap-3">
+                        <div class="p-3 rounded-xl bg-indigo-50 text-indigo-600 shadow-sm"><i data-lucide="timer" class="w-6 h-6"></i></div>
+                        <span class="text-xs font-bold text-slate-900 uppercase tracking-wider">On-Time Delivery</span>
+                    </div>
+                    <div class="flex flex-col items-center text-center gap-3">
+                        <div class="p-3 rounded-xl bg-purple-50 text-purple-600 shadow-sm"><i data-lucide="lock" class="w-6 h-6"></i></div>
+                        <span class="text-xs font-bold text-slate-900 uppercase tracking-wider">Secure & Confidential</span>
+                    </div>
+                    <div class="flex flex-col items-center text-center gap-3">
+                        <div class="p-3 rounded-xl bg-blue-50 text-blue-600 shadow-sm"><i data-lucide="headphones" class="w-6 h-6"></i></div>
+                        <span class="text-xs font-bold text-slate-900 uppercase tracking-wider">24/7 Support</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-16 scroll-reveal bg-white border-t border-slate-100">
+            <div class="container-custom">
+                <div class="flex flex-col lg:flex-row gap-16">
+                    <div class="lg:w-1/3">
+                        <h2 class="section-title text-slate-900">Get in Touch</h2>
+                        <p class="text-slate-600 mb-10">Send us a message and our team will get back to you within 24 hours.</p>
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <a href="mailto:hello@bugzeroqa.com" class="flex items-start gap-4 group">
+                                    <div class="p-3 rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-100 group-hover:bg-indigo-600 group-hover:text-white transition-all shadow-sm"><i data-lucide="mail" class="w-6 h-6"></i></div>
+                                    <div><h4 class="font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">Email Us</h4><p class="text-slate-600">hello@bugzeroqa.com</p></div>
+                                </a>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <a href="tel:8800842116" class="flex items-start gap-4 group">
+                                    <div class="p-3 rounded-xl bg-purple-50 text-purple-600 border border-purple-100 group-hover:bg-purple-600 group-hover:text-white transition-all shadow-sm"><i data-lucide="phone" class="w-6 h-6"></i></div>
+                                    <div><h4 class="font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">Call Us</h4><p class="text-slate-600">+91 8800842116</p></div>
+                                </a>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <a href="https://wa.me/918800842116" target="_blank" class="flex items-start gap-4 group">
+                                    <div class="p-3 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100 group-hover:bg-emerald-600 group-hover:text-white transition-all shadow-sm"><i data-lucide="message-circle" class="w-6 h-6"></i></div>
+                                    <div><h4 class="font-bold text-slate-900 group-hover:text-emerald-400 transition-colors">WhatsApp</h4><p class="text-slate-600">+91 8800842116</p></div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:w-2/3">
+                        <form id="contact-form" class="p-8 md:p-10 rounded-3xl bg-slate-50 border border-slate-200 shadow-sm">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label class="block text-slate-600 text-sm font-medium mb-2">Your Name</label>
+                                    <input required type="text" placeholder="John Doe" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-4 focus:ring-indigo-600/5 transition-all">
+                                </div>
+                                <div>
+                                    <label class="block text-slate-600 text-sm font-medium mb-2">Email Address</label>
+                                    <input required type="email" placeholder="john@example.com" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-4 focus:ring-indigo-600/5 transition-all">
+                                </div>
+                            </div>
+                            <div class="mb-8">
+                                <label class="block text-slate-600 text-sm font-medium mb-2">Message</label>
+                                <textarea required rows="5" placeholder="Tell us about your project..." class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-4 focus:ring-indigo-600/5 transition-all resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full btn-primary gap-2 group shadow-xl shadow-indigo-600/30">
+                                Send Message <i data-lucide="send" class="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                            </button>
+                            <div id="form-msg" class="hidden mt-4 p-4 rounded-xl text-center"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-50 border-t border-slate-200 py-12">
+        <div class="container-custom text-center">
+            <div class="flex items-center justify-center gap-2 mb-8">
+                <div class="p-2 bg-indigo-600 rounded-lg shadow-lg shadow-indigo-500/20"><i data-lucide="bug" class="text-white w-5 h-5"></i></div>
+                <span class="text-xl font-bold font-display tracking-tight text-slate-900">BugZero <span class="text-indigo-600">QA</span></span>
+            </div>
+            <p class="text-slate-500 text-sm font-medium">© 2026 BugZero QA. All rights reserved. Ship with confidence.</p>
+        </div>
+    </footer>
+
+    <!-- Case Study Modal -->
+    <div id="case-study-modal" class="fixed inset-0 z-[110] hidden flex items-center justify-center p-4 sm:p-6">
+        <div id="case-modal-overlay" class="absolute inset-0 bg-slate-900/60 backdrop-blur-md animate-fade-in"></div>
+        <div class="relative w-full max-w-3xl bg-white rounded-[2.5rem] shadow-2xl overflow-hidden animate-slide-up border border-slate-100 flex flex-col max-h-[90vh]">
+            <button id="close-case-modal" class="absolute top-6 right-6 p-2 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-900 transition-all z-20">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            
+            <div class="overflow-y-auto p-8 sm:p-12">
+                <div class="mb-10">
+                    <span id="case-modal-category" class="text-indigo-600 font-bold text-sm uppercase tracking-widest mb-2 block"></span>
+                    <h2 id="case-modal-title" class="text-4xl font-bold text-slate-900 font-display"></h2>
+                </div>
+
+                <div class="space-y-12">
+                    <!-- Section 1: Problem -->
+                    <div class="relative pl-8 border-l-2 border-slate-100">
+                        <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-red-500 shadow-lg shadow-red-500/20"></div>
+                        <h4 class="text-sm font-bold text-slate-900 uppercase tracking-widest mb-4">Section 1: The Problem</h4>
+                        <p id="case-modal-problem" class="text-slate-600 leading-relaxed text-lg italic"></p>
+                    </div>
+
+                    <!-- Section 2: Testing Done -->
+                    <div class="relative pl-8 border-l-2 border-slate-100">
+                        <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-indigo-500 shadow-lg shadow-indigo-500/20"></div>
+                        <h4 class="text-sm font-bold text-slate-900 uppercase tracking-widest mb-4">Section 2: Testing Done</h4>
+                        <p id="case-modal-testing" class="text-slate-600 leading-relaxed text-lg"></p>
+                    </div>
+
+                    <!-- Section 3: Results -->
+                    <div class="relative pl-8 border-l-2 border-slate-100">
+                        <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-emerald-500 shadow-lg shadow-emerald-500/20"></div>
+                        <h4 class="text-sm font-bold text-slate-900 uppercase tracking-widest mb-4">Section 3: The Results</h4>
+                        <p id="case-modal-results" class="text-slate-600 leading-relaxed text-lg font-medium text-slate-800"></p>
+                    </div>
+                </div>
+
+                <div class="mt-16 pt-10 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                            <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                        </div>
+                        <p class="text-slate-500 text-sm font-medium">Project delivered with 100% confidence.</p>
+                    </div>
+                    <a href="#contact" class="case-modal-cta btn-primary px-8">Start Your Project</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white/80', 'backdrop-blur-md', 'py-4', 'border-b', 'border-slate-100', 'shadow-sm');
+                navbar.classList.remove('py-6');
+            } else {
+                navbar.classList.remove('bg-white/80', 'backdrop-blur-md', 'py-4', 'border-b', 'border-slate-100', 'shadow-sm');
+                navbar.classList.add('py-6');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Scroll Reveal Animation
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+        // Service Modal Logic
+        const serviceModal = document.getElementById('service-modal');
+        const closeServiceBtn = document.getElementById('close-modal');
+        const serviceOverlay = document.getElementById('modal-overlay');
+        const serviceCards = document.querySelectorAll('.service-card');
+        const sModalTitle = document.getElementById('modal-title');
+        const sModalDesc = document.getElementById('modal-description');
+        const sModalTools = document.getElementById('modal-tools');
+        const sModalIconContainer = document.getElementById('modal-icon-container');
+        const sModalCta = document.getElementById('modal-cta');
+
+        const openServiceModal = (card) => {
+            const title = card.getAttribute('data-title');
+            const desc = card.getAttribute('data-details');
+            const tools = card.getAttribute('data-tools').split(', ');
+            const iconName = card.getAttribute('data-icon');
+            const isPurple = card.querySelector('.bg-purple-50');
+
+            sModalTitle.textContent = title;
+            sModalDesc.textContent = desc;
+            sModalIconContainer.className = `w-16 h-16 rounded-2xl mb-8 flex items-center justify-center text-white shadow-lg ${isPurple ? 'bg-purple-600' : 'bg-indigo-600'}`;
+            sModalIconContainer.innerHTML = `<i data-lucide="${iconName}" class="w-8 h-8"></i>`;
+            
+            sModalTools.innerHTML = tools.map(tool => 
+                `<span class="px-4 py-2 rounded-xl bg-slate-50 text-slate-700 text-sm font-semibold border border-slate-100 hover:border-indigo-200 transition-colors">${tool}</span>`
+            ).join('');
+
+            serviceModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        };
+
+        serviceCards.forEach(card => {
+            card.addEventListener('click', () => openServiceModal(card));
+        });
+
+        const closeServiceModal = () => {
+            serviceModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        };
+
+        closeServiceBtn.addEventListener('click', closeServiceModal);
+        serviceOverlay.addEventListener('click', closeServiceModal);
+        sModalCta.addEventListener('click', closeServiceModal);
+
+        // Case Study Modal Logic
+        const caseModal = document.getElementById('case-study-modal');
+        const closeCaseBtn = document.getElementById('close-case-modal');
+        const caseOverlay = document.getElementById('case-modal-overlay');
+        const caseBtns = document.querySelectorAll('.case-study-btn');
+        const cModalTitle = document.getElementById('case-modal-title');
+        const cModalCategory = document.getElementById('case-modal-category');
+        const cModalProblem = document.getElementById('case-modal-problem');
+        const cModalTesting = document.getElementById('case-modal-testing');
+        const cModalResults = document.getElementById('case-modal-results');
+        const cModalCtas = document.querySelectorAll('.case-modal-cta');
+
+        const openCaseModal = (btn) => {
+            const card = btn.closest('[data-title]');
+            cModalTitle.textContent = card.getAttribute('data-title');
+            cModalCategory.textContent = card.getAttribute('data-category');
+            cModalProblem.textContent = card.getAttribute('data-problem');
+            cModalTesting.textContent = card.getAttribute('data-testing');
+            cModalResults.textContent = card.getAttribute('data-results');
+
+            caseModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        };
+
+        caseBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation(); // Prevent service modal if card is clicked
+                openCaseModal(btn);
+            });
+        });
+
+        const closeCaseModal = () => {
+            caseModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        };
+
+        closeCaseBtn.addEventListener('click', closeCaseModal);
+        caseOverlay.addEventListener('click', closeCaseModal);
+        cModalCtas.forEach(cta => cta.addEventListener('click', closeCaseModal));
+
+        // Form Submission
+        const contactForm = document.getElementById('contact-form');
+        const formMsg = document.getElementById('form-msg');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            formMsg.textContent = "Message sent successfully! We'll be in touch.";
+            formMsg.className = "mt-4 p-4 bg-emerald-50/10 border border-emerald-500/20 text-emerald-600 rounded-xl text-center block";
+            contactForm.reset();
+            setTimeout(() => formMsg.classList.add('hidden'), 5000);
+        });
+    </script>
+</body>
+</html>
